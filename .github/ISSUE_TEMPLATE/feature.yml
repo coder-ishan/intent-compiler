@@ -1,0 +1,26 @@
+name: Scenario or feature proposal
+description: Propose a scenario, evidence collector, adapter, or product feature.
+title: "proposal: "
+labels: [discussion]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: User scenario
+      description: What user goal or workflow does this help evaluate?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What should the harness capture, and how would a reviewer replay it?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: What should this proposal explicitly avoid building?
+    validations:
+      required: true

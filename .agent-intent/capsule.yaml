@@ -1,0 +1,16 @@
+version: 1
+project: northstar-workspace
+surface: collaborative document editor
+intent: "A quiet, fast workspace where a team can shape a living product brief together."
+must:
+  - keep the document in the visual foreground
+  - make hierarchy obvious without decorative chrome
+  - support blocks, checklists, slash commands, and reorderable structure
+  - make collaboration state visible but not distracting
+avoid:
+  - generic AI chat layouts
+  - dense modal configuration
+  - irreversible promotion from a mockup
+approval:
+  unit: pairwise preference
+  memory: .agent-intent/preferences.jsonl

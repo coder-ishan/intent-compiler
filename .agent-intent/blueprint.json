@@ -1,0 +1,8 @@
+{
+  "selected": "quiet-canvas",
+  "variants": [
+    { "id": "quiet-canvas", "name": "Quiet canvas", "status": "candidate" },
+    { "id": "command-room", "name": "Command room", "status": "candidate" },
+    { "id": "field-notes", "name": "Field notes", "status": "candidate" }
+  ]
+}
