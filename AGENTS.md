@@ -2,6 +2,12 @@
 
 Intent Compiler is an experience evaluation harness, not a lint suite.
 
+## Repository ownership
+
+- Intended GitHub owner: `coder-ishan`
+- Intended repository namespace: `coder-ishan/intent-compiler`
+- Do not store GitHub tokens or credentials in this repository.
+
 Before changing code:
 
 1. Read [PROJECT.md](./PROJECT.md) for the product thesis.
