@@ -1,0 +1,10 @@
+import { mkdtemp, readFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { ScenarioStore, makeFixtureScenario, normalizeScenario, parseScenario, serializeScenario, validateScenario } from '../src/index.ts'
+test('fixture scenario is compact and valid', () => { const scenario = normalizeScenario(makeFixtureScenario({ brief: 'Create a brief and invite a collaborator.', id: 'create-project-brief' })); const result = validateScenario(scenario); assert.equal(result.valid, true); assert.ok(serializeScenario(scenario).split(/\s+/).length < 600) })
+test('validator warns when intent is not observable', () => { const scenario = normalizeScenario({ ...makeFixtureScenario({ brief: 'Create a brief.' }), intent: ['Make the UX intuitive.', 'Keep the setup lightweight.'] } as Record<string, unknown>); const result = validateScenario(scenario); assert.equal(result.valid, true); assert.ok(result.issues.some((issue) => issue.path.includes('observable'))); assert.ok(result.issues.some((issue) => issue.message.includes('vague'))) })
+test('scenario YAML round trips without losing intent', () => { const original = normalizeScenario(makeFixtureScenario({ brief: 'Create a brief.', id: 'round-trip' })); assert.deepEqual(parseScenario(serializeScenario(original)), original) })
+test('approval creates approved artifact and metadata', async () => { const root = await mkdtemp(join(tmpdir(), 'intent-compiler-test-')); const store = new ScenarioStore(root); await store.saveDraft(makeFixtureScenario({ brief: 'Create a brief.', id: 'approval-test' }), 'fixture'); const approved = await store.approve('approval-test', 'test-user'); assert.equal(approved.status, 'approved'); const saved = parseScenario(await readFile(join(root, '.intent', 'scenarios', 'approval-test.yaml'), 'utf8')); assert.equal(saved.status, 'approved'); const meta = JSON.parse(await readFile(join(root, '.intent', 'scenarios', 'approval-test.meta.json'), 'utf8')) as { approved_by: string }; assert.equal(meta.approved_by, 'test-user') })

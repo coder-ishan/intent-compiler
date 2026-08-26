@@ -1,0 +1,72 @@
+{
+  "scenario": "create-project-brief",
+  "revision": 1,
+  "questions": [
+    {
+      "id": "primary-surface",
+      "question": "What should feel ready first when the user arrives?",
+      "options": [
+        {
+          "id": "A",
+          "label": "The primary document or task",
+          "resolves": "Keep the core work surface in the first semantic focus."
+        },
+        {
+          "id": "B",
+          "label": "A setup or configuration step",
+          "resolves": "Make setup the first required state."
+        },
+        {
+          "id": "C",
+          "label": "A template or choice gallery",
+          "resolves": "Make selection precede the core task."
+        }
+      ],
+      "source": "The document feels like the primary object."
+    },
+    {
+      "id": "collaboration-timing",
+      "question": "When should collaboration become discoverable?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Immediately in the primary header",
+          "resolves": "Expose collaboration in the initial state."
+        },
+        {
+          "id": "B",
+          "label": "After the first meaningful action",
+          "resolves": "Introduce collaboration after task orientation."
+        },
+        {
+          "id": "C",
+          "label": "Only inside a command or settings surface",
+          "resolves": "Keep collaboration secondary and hidden until requested."
+        }
+      ],
+      "source": "Collaboration is discoverable."
+    },
+    {
+      "id": "mobile-priority",
+      "question": "What should happen to secondary actions on narrow screens?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Move them into an overflow surface",
+          "resolves": "Keep primary action visible and defer secondary actions."
+        },
+        {
+          "id": "B",
+          "label": "Keep them in a scrollable toolbar",
+          "resolves": "Preserve action order through horizontal space."
+        },
+        {
+          "id": "C",
+          "label": "Stack them below the primary content",
+          "resolves": "Preserve all actions in a vertical sequence."
+        }
+      ],
+      "source": "Setup feels lightweight."
+    }
+  ]
+}

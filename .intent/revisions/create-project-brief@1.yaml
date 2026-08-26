@@ -1,0 +1,53 @@
+schema_version: 1
+id: create-project-brief
+status: draft
+revision: 1
+scenario: create a project brief
+actor: first-time product manager
+goal: Build a Notion-like workspace where a first-time product manager can create a brief and invite
+  one collaborator. The document should remain primary, collaboration should be discoverable, and
+  setup should feel lightweight.
+context:
+  - desktop
+  - empty workspace
+  - no prior knowledge
+intent:
+  - id: document-primary
+    statement: The document feels like the primary object.
+    observable: The user notices where to start writing before secondary controls.
+  - id: collaboration-discoverable
+    statement: Collaboration is discoverable.
+    observable: The user can find how to invite someone without exploring settings.
+  - id: setup-lightweight
+    statement: Setup feels lightweight.
+    observable: The user can begin writing without completing configuration first.
+avoid:
+  - modal-heavy onboarding
+  - assistant chat as the main interface
+  - exposing implementation details
+evidence:
+  - screenshot_sequence
+  - action_trace
+  - user_path
+  - explanation_of_choices
+uncertainties:
+  - Should inviting a collaborator happen before or after the first paragraph?
+assumptions:
+  - The user has permission to invite collaborators.
+  - The application starts on an empty workspace.
+risk: medium
+proofs:
+  - id: document-primary
+    kind: visible
+    state: workspace.empty
+    node: document-editor
+  - id: collaboration-discoverable
+    kind: reachable
+    from: workspace.empty
+    action: invite-collaborator
+    maxTransitions: 2
+  - id: setup-lightweight
+    kind: reachable
+    from: workspace.empty
+    action: start-writing
+    maxTransitions: 1

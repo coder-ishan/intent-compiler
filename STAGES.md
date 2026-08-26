@@ -25,34 +25,39 @@ Exit evidence:
 - at least three distinct implementations can be compared;
 - the team agrees on what “better preserves intent” means for the first scenarios.
 
-## Stage 1: Scenario runner and evidence packet
+## Stage 1: Intent capture, local compilation, and proof contract
 
 Timeline: 2–4 weeks.
+
+The first stage is not browser automation. An agent drafts a compact intent scenario, asks high-information multiple-choice questions in a development-only intent panel or CLI, and turns approved answers into proof predicates. A local semantic compiler renders representative DOM fragments and a state/action graph. A fast TypeScript AST mapper supplies React-tree-like source evidence.
 
 Ship the first useful CLI:
 
 ```bash
-intent init
-intent scenario run create-brief
-intent evidence show latest
+intent scenario draft --brief brief.md --provider codex
+intent scenario approve create-brief
+intent compile --input semantic.json --out .intent/compiled
+intent verify --scenario .intent/scenarios/create-brief.yaml --graph .intent/compiled/semantic-graph.json
+intent ast map --path src --out .intent/maps/current.json
 ```
 
 Capture:
 
-- browser action trace;
-- screenshots and viewport metadata;
-- DOM and accessibility snapshots;
-- visible state changes;
-- elapsed time and backtracking;
-- network and route transitions;
-- agent or user explanation.
+- approved intent decisions and uncertainties;
+- deterministic semantic HTML fragments;
+- state and action reachability;
+- JSX hierarchy, props, text, and source offsets;
+- component measurements keyed by viewport;
+- API, enum, cache, and network contracts;
+- proof results with evidence and uncertainty.
 
 Exit evidence:
 
-- the same scenario produces comparable artifacts across runs;
-- a reviewer can replay the run without reading the source code;
+- the same semantic input produces deterministic HTML and graph artifacts;
+- a reviewer can inspect a proof without reading the whole source tree;
+- AST diffs identify changed frontend structure before app startup;
 - evidence and evaluator opinion are stored separately;
-- no model is required to run the basic harness.
+- no model or browser automation is required to run the basic proof loop.
 
 ## Stage 2: Intent capsules and project memory
 

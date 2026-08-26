@@ -15,6 +15,44 @@ npm run dev
 
 Open `http://localhost:4173`.
 
+## Stage 1 CLI
+
+Generate a compact scenario from a brief using the deterministic fixture provider:
+
+```bash
+npm run intent -- scenario draft \
+  --brief examples/create-project-brief.md \
+  --id create-project-brief \
+  --provider fixture
+
+npm run intent -- scenario validate .intent/scenarios/create-project-brief.yaml
+npm run intent -- scenario approve create-project-brief
+npm run intent -- scenario show create-project-brief
+
+npm run intent -- compile \
+  --input examples/create-project-brief.semantic.json \
+  --out .intent/compiled
+
+npm run intent -- verify \
+  --scenario .intent/scenarios/create-project-brief.yaml \
+  --graph .intent/compiled/semantic-graph.json
+
+npm run intent -- ast map --path src --out .intent/maps/current.json
+```
+
+To use the local Codex CLI as the scenario generator:
+
+```bash
+npm run intent -- scenario draft \
+  --brief examples/create-project-brief.md \
+  --id create-project-brief \
+  --provider codex
+```
+
+The agent produces the scenario, assumptions, uncertainties, and evidence requests. The deterministic validator checks the shape, observability, implementation leakage, and token budget. A human approval is required before the scenario becomes eligible for later execution stages.
+
+Stage 1 also includes a local semantic compiler and fast TypeScript AST map/diff. The compiler emits deterministic HTML fragments and a state/action graph. The proof engine verifies reachability, visibility, responsive contracts, and backend/frontend contract reuse without driving the UI or interpreting screenshots. See [EVALS.md](./EVALS.md) for the extensive evaluation catalog.
+
 ## Repository map
 
 - [PROJECT.md](./PROJECT.md): product thesis, boundaries, and non-goals.

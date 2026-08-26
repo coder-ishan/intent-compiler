@@ -1,0 +1,1 @@
+Build a Notion-like workspace where a first-time product manager can create a brief and invite one collaborator. The document should remain primary, collaboration should be discoverable, and setup should feel lightweight.
