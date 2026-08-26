@@ -6,17 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "intent": "tsx packages/intent-cli/src/index.ts",
+    "typecheck:stage1": "tsc -p tsconfig.cli.json",
+    "test:stage1": "tsx --test packages/scenario-core/test/*.test.ts packages/semantic-compiler/test/*.test.ts packages/semantic-compiler/test/frontend-map.test.ts packages/evals/test/*.test.ts"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "typescript": "latest",
+    "typescript": "^5.9.2",
     "vite": "latest"
   },
   "devDependencies": {
+    "@types/node": "^24.3.0",
     "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.5"
+    "@types/react-dom": "^19.2.5",
+    "tsx": "^4.20.3",
+    "yaml": "^2.8.1"
   }
 }

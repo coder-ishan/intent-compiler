@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "initialState": "workspace.empty",
+  "states": [
+    {
+      "id": "workspace.empty",
+      "nodes": [
+        { "id": "document-editor", "kind": "textbox", "name": "Start writing", "responsive": [{ "viewport": "mobile", "visible": true, "reachable": true }] },
+        { "id": "workspace-title", "kind": "heading", "name": "Northstar workspace", "text": "Northstar workspace" }
+      ],
+      "transitions": [{ "from": "workspace.empty", "action": "start-writing", "to": "workspace.editing" }]
+    },
+    {
+      "id": "workspace.editing",
+      "nodes": [{ "id": "invite-collaborator", "kind": "button", "name": "Invite collaborator", "responsive": [{ "viewport": "mobile", "visible": true, "reachable": true }] }],
+      "transitions": [{ "from": "workspace.editing", "action": "invite-collaborator", "to": "workspace.share" }]
+    },
+    { "id": "workspace.share", "nodes": [{ "id": "share-dialog", "kind": "dialog", "name": "Share workspace" }], "transitions": [] }
+  ],
+  "contracts": []
+}

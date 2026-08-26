@@ -89,7 +89,29 @@ Proposed command:
 intent scenario compile create-project-brief
 ```
 
-## Step 4: First evidence runner
+## Step 4: Local semantic compiler
+
+Compile a semantic DOM and state graph locally before using any browser session:
+
+```bash
+intent compile --input semantic.json --out .intent/compiled
+intent verify --scenario .intent/scenarios/create-project-brief.yaml --graph .intent/compiled/semantic-graph.json
+```
+
+The compiler emits deterministic HTML fragments, node indexes, actions, transitions, and proof results. It can prove reachability, visibility, viewport contracts, and explicit backend/frontend value mappings.
+
+## Step 5: Fast frontend map and diff
+
+Map the React/Next.js source with TypeScript AST traversal:
+
+```bash
+intent ast map --path src --out .intent/maps/current.json
+intent ast diff --before .intent/maps/base.json --after .intent/maps/current.json
+```
+
+The map records JSX hierarchy, props, text, and source offsets. Runtime evidence later adds component bounds, offsets, viewport states, load states, request traces, cache events, and performance samples keyed to these nodes.
+
+## Step 6: First evidence runner
 
 Implement only five probes first:
 
@@ -108,7 +130,7 @@ intent evidence show latest
 
 The initial success criterion is not “the tool understands UX.” It is that a reviewer can inspect the same evidence and reach a useful decision quickly.
 
-## Step 5: Tool registry and fast execution
+## Step 7: Tool registry and fast execution
 
 Hundreds of tools should come from a small number of composable probe families, not hundreds of unrelated one-off scripts.
 
@@ -137,7 +159,7 @@ The runner should:
 - invalidate only affected evidence after a code change;
 - report cost and cache-hit rate.
 
-## Step 6: Pairwise evaluator
+## Step 8: Pairwise evaluator
 
 Only after evidence is reliable should we ask an evaluator to interpret it.
 
@@ -161,7 +183,7 @@ Which implementation better preserves the approved intent?
 
 Never present a model-generated UX score as ground truth.
 
-## Step 7: Agent implementation loop
+## Step 9: Agent implementation loop
 
 Once the first scenario can detect experience drift:
 
@@ -173,7 +195,7 @@ intent explain-drift
 
 The agent gets the scenario, relevant repository map, approved decisions, and failed evidence. It does not get the entire project transcript.
 
-## Step 8: Scale to hundreds of probes
+## Step 10: Scale to hundreds of probes
 
 Expand by adding parameterized families:
 
